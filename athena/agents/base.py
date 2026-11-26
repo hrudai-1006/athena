@@ -40,7 +40,10 @@ class BaseAgent:
         max_iters = 4
         for it in range(max_iters):
             result.iterations = it + 1
-            resp: LLMResponse = await self.llm.chat(working, tools=self.tools if self.tools else None)
+            # After tool results are available, force a final text answer (no more tool calls)
+            has_tool_result = any(m.get("role") == "tool" for m in working)
+            tools_to_use = None if has_tool_result else (self.tools if self.tools else None)
+            resp: LLMResponse = await self.llm.chat(working, tools=tools_to_use)
             result.prompt_tokens += resp.prompt_tokens
             result.completion_tokens += resp.completion_tokens
             result.total_tokens += resp.total_tokens
