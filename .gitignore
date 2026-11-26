@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Env
+.env
+
+# Reports / caches
+*.json
+!data/*.json
+.pytest_cache/
+.DS_Store
+
+# Logs
+*.log

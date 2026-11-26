@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  athena:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ATHENA_ENV=prod
+      - LLM_PROVIDER=mock
+      - WHATSAPP_MOCK=true
+      - DATABASE_URL=sqlite:///./athena.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
